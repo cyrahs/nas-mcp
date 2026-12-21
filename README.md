@@ -11,6 +11,7 @@ rebuild.
 | monarch | `ghcr.io/cyrahs/nas-mcp:monarch` | robcerda/monarch-mcp-server at the commit in `MONARCH_MCP_REF`, from its hash-locked requirements |
 | netcup | `ghcr.io/cyrahs/nas-mcp:netcup` | `netcup/requirements.txt` |
 | oci | `ghcr.io/cyrahs/nas-mcp:oci` | `oci/requirements.txt`, plus `/opt/oci-index.sqlite` (see below) |
+| wrap | `ghcr.io/cyrahs/nas-mcp:wrap` | `wrap/requirements.txt` (FastMCP), the runtime of mcp-wrap: one endpoint with an upstream MCP server's tools plus our skills for it |
 
 Images are built for linux/amd64 on every push to `main` that touches the
 bridge's directory, tagged `<bridge>` and `<bridge>-<commit sha>`. Pull
@@ -20,11 +21,12 @@ by digest and rolls the pod.
 ## Updating dependencies
 
 - monarch: bump `MONARCH_MCP_REF` in `monarch/Dockerfile`.
-- netcup / oci: edit `requirements.in`, then regenerate the lock file:
+- netcup / oci / wrap: edit `requirements.in`, then regenerate the lock file:
 
   ```sh
   uv pip compile --generate-hashes --universal --python-version 3.12 requirements.in -o requirements.txt --no-header  # netcup
   uv pip compile --generate-hashes --universal --python-version 3.13 requirements.in -o requirements.txt --no-header  # oci
+  uv pip compile --generate-hashes --universal --python-version 3.12 requirements.in -o requirements.txt --no-header  # wrap
   ```
 
 ## oci client index
